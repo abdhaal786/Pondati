@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dce9df">
+<title>Bobo's Little Garden 🌿</title>
+<style>
+:root{--ink:#29473e;--sage:#799b83;--mint:#dce9df;--cream:#fffaf0;--coral:#df8d78;--gold:#d5b66b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:linear-gradient(145deg,#e8f0e5,#d7e7df 48%,#f8e9dc);color:var(--ink);font-family:Georgia,serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:19px 19px}
+main{min-height:100svh;display:grid;place-items:center;padding:26px 16px;position:relative;z-index:1}
+.wrap{width:min(560px,100%);text-align:center}
+.tag{font:10px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#718c75}
+h1{font-size:clamp(39px,9vw,65px);font-weight:400;line-height:1.05;margin:15px 0;color:#345448}
+h1 span{font-style:italic;color:#c77f70}
+.intro{font:14px/1.8 Arial,sans-serif;color:#657d70;max-width:370px;margin:0 auto 22px}
+.garden{height:315px;position:relative;display:grid;place-items:center}
+.flower{position:absolute;width:220px;height:220px;display:grid;place-items:center;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.petal{position:absolute;width:70px;height:104px;left:75px;top:8px;transform-origin:35px 102px;border-radius:55% 55% 45% 45%;background:linear-gradient(160deg,#fffdf5,#f4c9bb 70%,#df9b89);border:1px solid #fff9;box-shadow:0 4px 12px #7c8e7130}
+.petal:nth-child(2){transform:rotate(45deg)}.petal:nth-child(3){transform:rotate(90deg)}.petal:nth-child(4){transform:rotate(135deg)}.petal:nth-child(5){transform:rotate(180deg)}.petal:nth-child(6){transform:rotate(225deg)}.petal:nth-child(7){transform:rotate(270deg)}.petal:nth-child(8){transform:rotate(315deg)}
+.center{position:relative;z-index:2;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7e7a5,#d4ad5e 70%,#b68e47);box-shadow:0 3px 15px #9d834b55;display:grid;place-items:center;font-size:25px}
+.stem{position:absolute;width:8px;height:135px;background:linear-gradient(90deg,#6f987a,#a4c19e);top:195px;left:calc(50% - 4px);border-radius:100%;z-index:-1}
+.leaf{position:absolute;width:60px;height:30px;background:linear-gradient(135deg,#9dbb99,#557d68);border-radius:100% 0 100% 0;top:270px;left:calc(50% + 1px);transform:rotate(-25deg)}
+.leaf.two{left:calc(50% - 58px);transform:scaleX(-1) rotate(-25deg);top:290px}
+.bloom-btn{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;border-radius:50%;z-index:4}
+.hint{font:11px Arial,sans-serif;letter-spacing:2px;color:#779081;margin-top:-4px}
+.note{display:none;position:relative;text-align:center;margin:16px auto 0;padding:34px 25px 30px;max-width:440px;background:repeating-linear-gradient(0deg,#fffaf0,#fffaf0 31px,#e9e0cf 32px);border:1px solid #e2d7c4;border-radius:5px 5px 18px 18px;box-shadow:0 18px 45px #657c6730;animation:rise .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(25px) rotateX(-15deg)}to{opacity:1;transform:none}}
+.note:before{content:"";position:absolute;inset:10px;border:1px solid #d6c6a8;pointer-events:none}
+.note .tiny{font:10px Arial,sans-serif;letter-spacing:3px;color:#82977e;text-transform:uppercase}
+.note h2{font-size:clamp(34px,8vw,48px);font-weight:400;color:#385d4d;margin:15px 0 8px}
+.note h2 em{font-style:italic;color:#c77f70}
+.rule{width:70px;height:1px;background:#c99d75;margin:18px auto}
+.words{font:14px/2 Georgia,serif;color:#526b5b;white-space:pre-line;margin:18px 0}
+.sign{font-size:21px;font-style:italic;color:#bf7b6d;margin-top:20px}
+.btn{border:1px solid #809d83;background:#557c68;color:#fffaf0;border-radius:999px;padding:12px 20px;margin-top:19px;font:12px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;box-shadow:0 7px 20px #557c6828}
+.secret{display:none;margin-top:16px;padding:14px;border-radius:10px;background:#e3eee4;color:#4d705d;font:13px/1.8 Arial,sans-serif}
+.footer{font:10px Arial,sans-serif;color:#819789;letter-spacing:1px;margin-top:24px}
+.butterfly{position:fixed;pointer-events:none;z-index:5;font-size:20px;animation:fly 2.8s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(35deg) scale(1.2)}}
+@media(max-width:420px){.garden{height:295px}.flower{transform:scale(.88)}.note{padding:29px 19px}.words{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main><div class="wrap">
+<div class="tag">A little garden, just for you</div>
+<h1>For my <span>Bobo</span> 🌷</h1>
+<p class="intro">Unakkaaga oru poo… adhu kooda oru chinna message.<br>Flower-ah touch panni paaru. 🤍</p>
+<div class="garden" id="garden">
+ <div class="stem"></div><div class="leaf"></div><div class="leaf two"></div>
+ <div class="flower" id="flower">
+  <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+  <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+  <div class="center">♡</div>
+ </div>
+ <button class="bloom-btn" onclick="bloom()" aria-label="Open the flower message"></button>
+</div>
+<div class="hint" id="hint">✿ TOUCH THE FLOWER ✿</div>
+<article class="note" id="note">
+ <div class="tiny">A note from my heart</div>
+ <h2>Dear <em>Bobo</em>,</h2><div class="rule"></div>
+ <div class="words">Un life-la oru azhagaana poo maadhiri
+nee eppovum sirichitte irukkanum. 🌷
+
+Unakku kashtamaana naal vandhaalum,
+nee thaniya illa-nu nyabagam vachikko.
+Un feelings-ah kekkavum, purinjukkavum,
+un kooda grow aagavum naan irukken.
+
+Namma story-ku innum pala pages irukku.
+Adhula sirippum, paasamum,
+neraya beautiful memories-um serattum.
+
+Indha poo vaadinalum,
+un mela irukkura en paasam vaadaadhu. ❤️</div>
+ <div class="sign">With love, always ♡</div>
+ <button class="btn" onclick="secret()">One tiny secret ✨</button>
+ <div class="secret" id="secret">Bobo, nee enakku gift illa… nee en life-la vandha azhagaana blessing. 🤍</div>
+</article>
+<div class="footer">GROWN WITH LOVE · MADE FOR BOBO</div>
+</div></main>
+<script>
+let done=false;
+function bloom(){if(done)return;done=true;document.getElementById('flower').style.animation='none';document.getElementById('hint').textContent='A LITTLE MESSAGE HAS BLOOMED FOR YOU…';setTimeout(()=>{let n=document.getElementById('note');n.style.display='block';n.scrollIntoView({behavior:'smooth',block:'center'});flutter()},450)}
+function secret(){document.getElementById('secret').style.display='block';flutter()}
+function flutter(){let chars=['🦋','✿','🌿','♡'];for(let i=0;i<22;i++){let b=document.createElement('span');b.className='butterfly';b.textContent=chars[i%chars.length];b.style.left=(35+Math.random()*30)+'vw';b.style.top=(35+Math.random()*35)+'vh';b.style.setProperty('--dx',(Math.random()*260-130)+'px');b.style.setProperty('--dy',(Math.random()*-240-20)+'px');document.body.appendChild(b);setTimeout(()=>b.remove(),3000)}}
+</script></body></html>
